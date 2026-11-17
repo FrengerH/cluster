@@ -108,11 +108,9 @@ configuration:
 
     mkdir -p /config/custom_components
 
-    if [ ! -d /config/custom_components/hacs ]; then
-      echo "Installing HACS..."
-      apk add --no-cache bash curl unzip
-      wget -O - https://get.hacs.xyz | bash
-    fi
+    # HACS was removed upstream: HA 2026.11 replaced it with the native
+    # Marketplace integration and the HACS installer hard-fails on 2026.11+,
+    # which crash-looped this init container. Do not reinstall.
 
 replicaCount: 1
 
