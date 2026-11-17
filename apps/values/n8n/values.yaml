@@ -46,6 +46,18 @@ postgresql:
 worker:
   mode: queue
   count: 2
+  # Same probe story as main: below — chart defaults (no initialDelay,
+  # timeoutSeconds 1) killed workers mid-boot after version bumps.
+  livenessProbe:
+    initialDelaySeconds: 120
+    periodSeconds: 20
+    timeoutSeconds: 5
+    failureThreshold: 6
+  readinessProbe:
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
   persistence:
     enabled: true
     accessMode: ReadWriteOnce
