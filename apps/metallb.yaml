@@ -57,7 +57,7 @@ spec:
           - name: HELM_CHART_NAME
             value: "metallb"
           - name: HELM_CHART_VERSION
-            value: "0.16.1"
+            value: "0.16.2"
           - name: HELM_RELEASE_NAME
             value: "metallb"
   project: default

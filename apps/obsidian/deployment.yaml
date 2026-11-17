@@ -24,7 +24,7 @@ spec:
         fsGroup: 1000
       containers:
       - name: obsidian
-        image: lscr.io/linuxserver/obsidian:1.14.5
+        image: lscr.io/linuxserver/obsidian:1.15.1
         imagePullPolicy: IfNotPresent
         ports:
         - name: http

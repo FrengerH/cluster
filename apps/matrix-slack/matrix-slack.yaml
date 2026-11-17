@@ -691,7 +691,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
       - name: mautrix-slack
-        image: dock.mau.dev/mautrix/slack:v0.2610.0
+        image: dock.mau.dev/mautrix/slack:v0.2611.0
         # Direct binary run (no container startup script): no permission
         # mangling, no config regeneration. All generate values are pinned
         # in the Secret above, so --no-update is safe.

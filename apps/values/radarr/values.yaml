@@ -41,4 +41,4 @@ persistence:
 image:
   repository: linuxserver/radarr
   # chart appVersion lags latest release; unpin when chart catches up
-  tag: "version-6.4.4.10685"
+  tag: "version-7.0.3.10918"
