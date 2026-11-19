@@ -440,10 +440,14 @@ data:
         add_header X-Content-Type-Options "nosniff" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
-        # /var/run/maintenance/on is toggled by a sidecar polling the wedding-
-        # planner app's admin setting; only "/" flips, robots.txt/sitemap.xml/
-        # llms.txt/favicon.svg keep serving normally even during maintenance.
+        # Flag files under /var/run/maintenance are toggled by a sidecar
+        # polling the wedding-planner app's admin settings; only "/" flips,
+        # robots.txt/sitemap.xml/llms.txt/favicon.svg keep serving normally
+        # under both modes. root404 wins over the maintenance 503.
         location = / {
+            if (-f /var/run/maintenance/root404) {
+                return 404;
+            }
             if (-f /var/run/maintenance/on) {
                 return 503;
             }
@@ -463,20 +467,25 @@ data:
     }
   poll-maintenance.sh: |
     #!/bin/sh
-    # Polls the wedding-planner admin toggle and mirrors it into a flag file
-    # nginx checks on "/". Only touches the flag on a successful, well-formed
+    # Polls the wedding-planner admin toggles and mirrors them into flag files
+    # nginx checks on "/". Only touches a flag on a successful, well-formed
     # response; a transient failure leaves the current state as-is (fail-safe:
     # the landing page never flips state just because the app pod is briefly
     # unreachable).
     set -u
     URL="http://wedding-planner.wedding.svc.cluster.local/api/v1/landing-status"
     FLAG="/var/run/maintenance/on"
+    FLAG404="/var/run/maintenance/root404"
     mkdir -p "$(dirname "$FLAG")"
 
     while true; do
       body="$(curl -fsS --max-time 5 "$URL" 2>/dev/null)"
       rc=$?
       if [ "$rc" -eq 0 ] && [ -n "$body" ]; then
+        case "$body" in
+          *'"root_404":true'*) touch "$FLAG404" ;;
+          *'"root_404":false'*) rm -f "$FLAG404" ;;
+        esac
         case "$body" in
           *'"maintenance":true'*) touch "$FLAG" ;;
           *'"maintenance":false'*) rm -f "$FLAG" ;;
