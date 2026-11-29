@@ -1,7 +1,11 @@
-# bookshelf (maintained readarr revival, hardcover flavor) on the geek-cookbook readarr chart
+# bookshelf (maintained readarr revival) on the geek-cookbook readarr chart
+# hardcover tag's public metadata proxy (hardcover.bookinfo.pro) was timing out
+# on /search (524s) while hardcover.app itself was reachable; softcover's proxy
+# (api.bookinfo.pro, Goodreads-backed) responded fine. Library was empty, no
+# Hardcover-ID data to lose. Switch back once hardcover.bookinfo.pro recovers.
 image:
   repository: ghcr.io/pennydreadful/bookshelf
-  tag: "hardcover-v0.4.21.182"
+  tag: "softcover-v0.4.21.182"
   pullPolicy: IfNotPresent
 
 ingress:
