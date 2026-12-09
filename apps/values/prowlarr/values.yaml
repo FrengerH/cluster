@@ -38,4 +38,4 @@ persistence:
 image:
   repository: linuxserver/prowlarr
   # chart appVersion lags latest release; unpin when chart catches up
-  tag: "version-3.0.2.5780"
+  tag: "version-3.1.0.5799"
