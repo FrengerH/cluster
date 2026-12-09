@@ -43,6 +43,12 @@ postgresql:
       storageClass: longhorn
       size: 10Gi
 
+# RWO single-replica main: RollingUpdate surge pods deadlock cross-node on
+# the shared PVC (old pod keeps winning the attach race) — Recreate deletes
+# the old pod first, freeing the volume for the replacement.
+strategy:
+  type: Recreate
+
 worker:
   mode: queue
   count: 2
