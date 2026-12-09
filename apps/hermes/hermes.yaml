@@ -6,8 +6,8 @@ metadata:
   namespace: hermes
 spec:
   ports:
-  - port: 8787
-    targetPort: 8787
+  - port: 9119
+    targetPort: 9119
     protocol: TCP
   clusterIP: None
 ---
@@ -20,7 +20,7 @@ subsets:
 - addresses:
   - ip: <path:hermes-config#ip>
   ports:
-  - port: 8787
+  - port: 9119
     protocol: TCP
 ---
 apiVersion: v1
@@ -68,7 +68,7 @@ spec:
           service:
             name: hermes
             port:
-              number: 8787
+              number: 9119
   tls:
   - hosts:
     - hermes.hmdev.nl
