@@ -35,6 +35,10 @@ configs:
 
 repoServer:
   replicas: 1
+  # argocd chart >= 9 (3.6.4) defaults automountServiceAccountToken=false
+  # (hardening); the avp CMP uses the K8s secrets backend and reads Secrets
+  # via the SA token — without it every avp app fails manifest generation.
+  automountServiceAccountToken: true
   resources:
     limits:
       cpu: 2000m
