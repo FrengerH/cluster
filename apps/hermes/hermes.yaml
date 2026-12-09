@@ -56,6 +56,9 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
+    # dashboard Host guard only trusts dashboard.public_url; send old
+    # hostname to the canonical one instead
+    traefik.ingress.kubernetes.io/router.middlewares: hermes-hermes-redirect-desktop@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:

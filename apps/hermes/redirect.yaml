@@ -1,0 +1,11 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: hermes-redirect-desktop
+  namespace: hermes
+spec:
+  redirectRegex:
+    regex: ^https://hermes\.hmdev\.nl/(.*)
+    replacement: https://hermes-desktop.hmdev.nl/${1}
+    permanent: true
