@@ -100,7 +100,9 @@ data:
       echo "$APP_HELM_VALUES" >  "$INLINE_VALUES_FILE"
       # we need APP_HELM_FILES to be word splitted to separate the -f and the file names, disable check
       # shellcheck disable=SC2068
-      helm template "$APP_HELM_RELEASE_NAME" "$BASE_DIR/$APP_HELM_CHART_NAME" -n "$APP_NAMESPACE" ${APP_HELM_FILES[@]} -f "$INLINE_VALUES_FILE"
+      # --skip-schema-validation: bjw-s common >=5.1.0 values.schema.json uses an
+      # external $ref the CMP's offline helm cannot resolve (immich render 503).
+      helm template "$APP_HELM_RELEASE_NAME" "$BASE_DIR/$APP_HELM_CHART_NAME" -n "$APP_NAMESPACE" ${APP_HELM_FILES[@]} -f "$INLINE_VALUES_FILE" --skip-schema-validation
     }
     generate_kustomize() {
       kustomize build "$BASE_DIR"
