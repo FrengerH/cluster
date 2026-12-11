@@ -1,6 +1,6 @@
 image:
   repository: searxng/searxng
-  tag: "2026.12.6-410179429"
+  tag: "2026.12.11-810901eb5"
   pullPolicy: Always
 
 replicaCount: 1
