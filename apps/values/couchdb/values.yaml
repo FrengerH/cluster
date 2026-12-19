@@ -53,6 +53,7 @@ ingress:
   className: traefik
   hosts:
     - <path:obsidian-config#domain>
+    - obsidian.hmdev.nl
   path: /
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
@@ -62,6 +63,9 @@ ingress:
     - hosts:
         - <path:obsidian-config#domain>
       secretName: tls-ha-ingress
+    - hosts:
+        - obsidian.hmdev.nl
+      secretName: tls-obsidian-sync
 
 networkPolicy:
   enabled: true
