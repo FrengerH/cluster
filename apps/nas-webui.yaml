@@ -5,6 +5,8 @@ metadata:
   name: nas-webui
 spec:
   syncPolicy:
+    automated:
+      selfHeal: true
     syncOptions:
     - CreateNamespace=true
   destination:
