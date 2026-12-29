@@ -19,12 +19,5 @@ data:
     hmdev.nl:53 {
         errors
         cache 30
-        # Cluster view of the NAS name: pods (e.g. Traefik behind the webui
-        # ingress) must reach the NAS itself, while LAN DNS sends the name to
-        # Traefik. Node NFS mounts never resolve it via DNS at all.
-        hosts {
-            <path:nas-config#ip> nas.hmdev.nl
-            fallthrough
-        }
         forward . <path:dns-resolver-config#ip>
     }

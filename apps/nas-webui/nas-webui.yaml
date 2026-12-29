@@ -1,20 +1,32 @@
 ---
-# QTS web UI behind Traefik. ExternalName resolves inside the cluster through
-# the CoreDNS hosts override (apps/coredns-config.yaml: nas.hmdev.nl -> NAS),
-# so Traefik reaches the NAS directly instead of looping through itself; LAN
-# DNS points the same name at Traefik.
+# QTS web UI behind Traefik. The Endpoints address is avp-substituted from the
+# nas-config sealed secret; like the pihole app, ArgoCD excludes the Endpoints
+# kind, so it is rendered and applied by hand while Service and Ingress stay
+# managed. The address must never be the DNS name: LAN DNS points that at
+# Traefik and would loop the ingress through itself.
 apiVersion: v1
 kind: Service
 metadata:
   name: nas-webui
   namespace: arr-stack
 spec:
-  type: ExternalName
-  externalName: nas.hmdev.nl
   ports:
     - name: https
       port: 443
       protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: nas-webui
+  namespace: arr-stack
+subsets:
+  - addresses:
+      - ip: <path:nas-config#ip>
+    ports:
+      - name: https
+        port: 443
+        protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
