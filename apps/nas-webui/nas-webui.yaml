@@ -1,31 +1,20 @@
 ---
-# QTS web UI behind Traefik. The Endpoints address is avp-substituted from the
-# nas-config sealed secret, so nothing resolves the NAS name through DNS: the
-# DNS name points at Traefik for browsers, while the cluster nodes pin it in
-# /etc/hosts for the NFS mounts and Longhorn uses the IP directly.
+# QTS web UI behind Traefik. ExternalName resolves inside the cluster through
+# the CoreDNS hosts override (apps/coredns-config.yaml: nas.hmdev.nl -> NAS),
+# so Traefik reaches the NAS directly instead of looping through itself; LAN
+# DNS points the same name at Traefik.
 apiVersion: v1
 kind: Service
 metadata:
   name: nas-webui
   namespace: arr-stack
 spec:
+  type: ExternalName
+  externalName: nas.hmdev.nl
   ports:
     - name: https
       port: 443
       protocol: TCP
----
-apiVersion: v1
-kind: Endpoints
-metadata:
-  name: nas-webui
-  namespace: arr-stack
-subsets:
-  - addresses:
-      - ip: <path:nas-config#ip>
-    ports:
-      - name: https
-        port: 443
-        protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
