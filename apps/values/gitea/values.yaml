@@ -14,6 +14,11 @@ image:
 strategy:
   type: Recreate
 
+# Pin to cl-node3 (root-level chart key): node4 is the 29G eMMC board —
+# git data and image pulls don't belong there.
+nodeSelector:
+  kubernetes.io/hostname: cl-node3
+
 # Ingress configuration
 ingress:
   enabled: true
