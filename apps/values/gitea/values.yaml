@@ -2,12 +2,13 @@
 # Gitea Helm Chart Values
 # Chart: https://gitea.com/gitea/helm-chart
 
-# Pin patch level: chart 12.7.0 appVersion is 1.27.0, but we run Gitea 28.1.0
-# (major upgrade from 1.27.x). Breaking changes in v28: git proxy routing and
-# RUN_RETENTION_DAYS — both irrelevant (no Actions, no git proxy).
-# Clear this tag when a chart shipping appVersion >= 28.1.0 is available.
+# Pin patch level: chart 12.7.0 appVersion is 1.27.0, but we run Gitea 29.x.
+# Clear this tag when a chart shipping appVersion >= 29.0.0 is available.
+# v29 breaking changes checked 2026-12-29: all n/a here — image bundles
+# git 2.43+, no query-token auth in use, no egress rules configured,
+# default file/db session provider, no Actions runner attached.
 image:
-  tag: "28.4.0"
+  tag: "29.0.0"
 
 # Deployment strategy - use Recreate to avoid PVC lock conflicts
 strategy:
