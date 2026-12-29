@@ -32,7 +32,7 @@ couchdbConfig:
 
 image:
   repository: couchdb
-  tag: "3.5.3"
+  tag: "3.5.4"
   pullPolicy: IfNotPresent
 
 persistentVolume:

@@ -47,7 +47,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: element-web
-          image: ghcr.io/element-hq/element-web:v1.12.36
+          image: ghcr.io/element-hq/element-web:v1.12.38
           ports:
             - containerPort: 80
           volumeMounts:

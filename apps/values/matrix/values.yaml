@@ -13,6 +13,10 @@
 # @user:matrix.hmdev.nl and no well-known delegation is needed.
 
 # Rendered via `helm template` under avp — force the chart's ArgoCD path.
+# Chart 3.12.45 ships synapse 1.167.0; pin the newer patch release until the chart catches up.
+image:
+  tag: "v1.167.1"
+
 argoCD: true
 
 signingkey:
