@@ -41,7 +41,7 @@ valkey:
         main:
           image:
             repository: docker.io/valkey/valkey
-            tag: 9.1-alpine
+            tag: 9.2.2-alpine
             pullPolicy: IfNotPresent
   persistence:
     data:
@@ -57,19 +57,10 @@ server:
         main:
           image:
             repository: ghcr.io/immich-app/immich-server
+            tag: v4.0.1
             pullPolicy: IfNotPresent
-          # Upstream bug: getForWorkflowRun() fetches workflow steps without
-          # ORDER BY, so filter steps can run AFTER action steps. The patched
-          # function is called lazily per-job, not cached at startup, so a
-          # postStart hook is safe — it wins the race by seconds.
-          lifecycle:
-            postStart:
-              exec:
-                command:
-                  - /bin/sh
-                  - -c
-                  - |
-                    sed -i "s/.where('workflow_step.enabled', '=', true)/.where('workflow_step.enabled', '=', true).orderBy('workflow_step.order', 'asc')/" /usr/src/app/server/dist/repositories/workflow.repository.js 2>/dev/null || true
+          # Post-1.x ORDER BY postStart workaround removed: fixed upstream
+          # in v3.1.0 (commit f2c00c1, PR #29999).
           resources:
             requests:
               cpu: 250m
