@@ -75,15 +75,15 @@ podManagementPolicy: Parallel
 livenessProbe:
   enabled: true
   initialDelaySeconds: 0
-  periodSeconds: 10
-  timeoutSeconds: 1
-  failureThreshold: 3
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 5
   successThreshold: 1
 
 readinessProbe:
   enabled: true
   initialDelaySeconds: 0
-  periodSeconds: 10
-  timeoutSeconds: 1
+  periodSeconds: 5
+  timeoutSeconds: 3
   failureThreshold: 3
   successThreshold: 1
