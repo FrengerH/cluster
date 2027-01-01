@@ -365,7 +365,7 @@ stringData:
         #   Postgres: Connection string. For example, postgres://user:password@host/database?sslmode=disable
         #             To connect via Unix socket, use something like postgres:///dbname?host=/var/run/postgresql
         #             Using special characters in the password is strongly discouraged (but should work with manual URL encoding)
-        uri: postgres://matrix:***@matrix-postgres.matrix.svc.cluster.local:5432/mautrix_whatsapp?sslmode=disable
+        uri: postgres://matrix:<path:matrix-config#db_password>@matrix-postgres.matrix.svc.cluster.local:5432/mautrix_whatsapp?sslmode=disable
         # Maximum number of connections.
         max_open_conns: 5
         max_idle_conns: 1
