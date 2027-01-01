@@ -4,9 +4,12 @@
 #
 # Namespace layout (all in ns matrix):
 #   matrix (this chart) — synapse + ingress matrix.hmdev.nl
-#   matrix-db           — postgres 17 (databases: synapse, mautrix_slack)
+#   matrix-db           — postgres 17 (databases: synapse, mautrix_slack,
+#                         mautrix_whatsapp)
 #   matrix-slack        — mautrix-slack bridge (appservice on :29335, reached
 #                         in-cluster by synapse; no external ingress)
+#   matrix-whatsapp     — mautrix-whatsapp bridge (appservice on :29318,
+#                         reached in-cluster by synapse; no external ingress)
 #
 # Client-only server: no federation port exposed; *.hmdev.nl is LAN-only
 # (Pi-hole -> Traefik). serverName == matrix.hmdev.nl, so MXIDs are
@@ -38,11 +41,12 @@ config:
   macaroonSecretKey: <path:matrix-config#macaroon_secret_key>
 
 extraConfig:
-  # mautrix-slack appservice registration — mounted from the
-  # mautrix-slack-registration Secret (same namespace, owned by the
-  # matrix-slack app) as a single file into the conf.d emptyDir.
+  # mautrix-slack + mautrix-whatsapp appservice registrations — each mounted
+  # from its own <name>-registration Secret (same namespace, owned by that
+  # bridge's app) as a single file into the conf.d emptyDir.
   app_service_config_files:
     - /synapse/config/conf.d/mautrix-slack-registration.yaml
+    - /synapse/config/conf.d/mautrix-whatsapp-registration.yaml
 
 synapse:
   # Single replica + RWO media PVC: Recreate avoids the classic
@@ -60,9 +64,16 @@ synapse:
     - name: mautrix-slack-registration
       secret:
         secretName: mautrix-slack-registration
+    - name: mautrix-whatsapp-registration
+      secret:
+        secretName: mautrix-whatsapp-registration
   extraVolumeMounts:
     - name: mautrix-slack-registration
       mountPath: /synapse/config/conf.d/mautrix-slack-registration.yaml
+      subPath: registration.yaml
+      readOnly: true
+    - name: mautrix-whatsapp-registration
+      mountPath: /synapse/config/conf.d/mautrix-whatsapp-registration.yaml
       subPath: registration.yaml
       readOnly: true
 

@@ -1,7 +1,8 @@
 # PostgreSQL 17 for Matrix: databases `synapse` (homeserver) and
-# `mautrix_slack` (bridge, created by the initdb script on first boot).
-# Single superuser `matrix`, same pattern as immich-db. Pinned to cl-node4
-# (DB pattern — nodes 1-3 are memory-tight Pi 4s). Longhorn PVC.
+# `mautrix_slack` / `mautrix_whatsapp` (bridges, created by the initdb script
+# on first boot). Single superuser `matrix`, same pattern as immich-db.
+# Pinned to cl-node4 (DB pattern — nodes 1-3 are memory-tight Pi 4s).
+# Longhorn PVC.
 #
 # Synapse requires LC_COLLATE=C / LC_CTYPE=C (set via POSTGRES_INITDB_ARGS).
 #
@@ -29,6 +30,7 @@ data:
     # Runs once, when the data directory is empty (official image initdb hook).
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
       CREATE DATABASE mautrix_slack OWNER matrix;
+      CREATE DATABASE mautrix_whatsapp OWNER matrix;
     EOSQL
 
 ---
